@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crix | Premium Telegram Bots by Gyanesh</title>
+<meta name="description" content="Crix builds Telegram bots: music bots, clone music bot, acc store bot, bio link restrictor and userbot. By Gyanesh.">
+<meta property="og:title" content="Crix | Premium Telegram Bots by Gyanesh">
+<meta property="og:description" content="Music bots, clone music bot, acc store, bio link restrictor and userbot. Official channel @CrixBots.">
+<meta name="theme-color" content="#060912">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<meta property="og:image" content="https://gyanesh.cv/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#060912; --card:rgba(14,22,40,.72); --sky:#9b7bff; --sun:#ffc233;
+  --text:#eef4ff; --muted:#8fa3c4; --line:rgba(143,163,196,.22);
+  --display:'Unbounded','Arial Black',Impact,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:1.05rem;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body.loading{overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60vmax 40vmax at 85% -5%,rgba(155,123,255,.22),transparent 65%),
+  radial-gradient(50vmax 40vmax at -5% 90%,rgba(255,194,51,.12),transparent 65%)}
+
+/* intro: counter, then curtain splits open */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:auto}
+#intro .half{position:absolute;left:0;right:0;height:50%;background:#03050b;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+#intro .top{top:0}#intro .bot{bottom:0}
+#intro.open .top{transform:translateY(-101%)}
+#intro.open .bot{transform:translateY(101%)}
+#intro .mid{position:relative;z-index:2;text-align:center;transition:opacity .3s}
+#intro.open .mid{opacity:0}
+#num{font-family:var(--display);font-weight:800;font-size:clamp(5rem,26vw,16rem);line-height:1;letter-spacing:-.05em;color:var(--text)}
+#num small{font-size:.28em;color:var(--sun);letter-spacing:0;margin-left:.1em}
+#stat{margin-top:.6rem;font:500 clamp(.9rem,2.6vw,1.15rem) ui-monospace,Menlo,Consolas,monospace;color:var(--sky);min-height:1.7em}
+#bar{width:min(70vw,420px);height:3px;background:var(--line);margin:1.4rem auto 0;border-radius:3px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--sun))}
+#skip{position:absolute;z-index:3;right:6vw;bottom:6vh;background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.9rem;padding:.5rem 1.1rem;border-radius:99px;cursor:pointer}
+#skip:hover{color:var(--text);border-color:var(--text)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 6vw}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center;padding:12vh 0 8vh}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5.2vw,3.9rem);line-height:1.05;letter-spacing:-.05em;overflow-wrap:break-word}
+h1 .g{background:linear-gradient(95deg,var(--sky),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:1.8rem;font-size:clamp(1.1rem,2.4vw,1.45rem);max-width:30ch;line-height:1.4}
+.tag span{color:var(--muted)}
+#role{margin-top:1.2rem;font:500 1rem ui-monospace,Menlo,Consolas,monospace;color:var(--sun);min-height:1.6em}
+#role::after{content:"";display:inline-block;width:.55em;height:1.05em;background:var(--sun);margin-left:.2em;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.9rem 1.7rem;border-radius:12px;border:1.5px solid var(--line);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn.main{background:var(--sun);border-color:var(--sun);color:#1b1200}
+.btn.main:hover{background:var(--text);border-color:var(--text)}
+.btn:not(.main):hover{border-color:var(--sky);color:var(--sky)}
+.btn:active{transform:scale(.97)}
+
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,5vw,2.8rem);letter-spacing:-.04em;line-height:1.1;margin-bottom:1.6rem}
+section{padding:9vh 0;border-top:1px solid var(--line)}
+.about p{max-width:60ch;color:var(--muted);margin-bottom:1rem}
+.about p strong{color:var(--text);font-weight:700}
+.facts{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.7rem}
+.facts li{list-style:none;border:1px solid var(--line);border-radius:10px;padding:.4rem 1rem;font-size:.95rem;background:var(--card);transition:border-color .2s,color .2s}
+.facts li:hover{border-color:var(--sun);color:var(--sun)}
+
+.contact p{max-width:44ch;color:var(--muted);margin-bottom:2rem}
+footer{padding:4vh 0 6vh;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:14vh}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#intro{display:none}#role::after{animation:none}.bw,.b::after{animation:none}.b{opacity:1!important;transform:none;animation:none!important}}
+
+html{scroll-padding-top:4.5rem}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1.5rem;padding:.8rem 6vw;background:rgba(6,9,18,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--display);font-weight:800;letter-spacing:.08em;text-decoration:none;font-size:1.1rem}
+.nl{display:flex;gap:1.6rem;margin-left:auto;font-size:.95rem}
+.nl a{color:var(--muted);text-decoration:none;transition:color .2s}.nl a:hover{color:var(--text)}
+.btn.sm{padding:.55rem 1.1rem;font-size:.9rem}
+.eyebrow{font:500 .85rem ui-monospace,Menlo,Consolas,monospace;color:var(--sky);margin-bottom:1rem}
+.lead{max-width:56ch;color:var(--muted);margin:-.6rem 0 2rem}
+h2 .g,h1 .g{background:linear-gradient(95deg,var(--sky),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cards{position:relative;height:25rem;max-width:430px;width:100%;justify-self:center}
+.fc{position:absolute;display:flex;gap:.8rem;align-items:center;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px -20px rgba(155,123,255,.5);animation:float var(--d,6s) ease-in-out var(--dl,0s) infinite alternate}
+.fc i{font-style:normal;font-size:1.6rem}.fc b{display:block;line-height:1.2}.fc small{color:var(--muted);font-size:.82rem}
+.c1{left:0;top:2%;--d:6s}.c2{right:0;top:27%;--d:7s;--dl:-2s}.c3{left:6%;top:52%;--d:6.5s;--dl:-3s}.c4{right:4%;top:77%;--d:5.5s;--dl:-1s}
+.tk{overflow:hidden;border-block:1px solid var(--line);padding:1rem 0;white-space:nowrap;margin:0 -6vw}
+.tk div{display:inline-flex;gap:2.4rem;animation:tk 32s linear infinite;font-family:var(--display);font-weight:600;color:var(--muted)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.pc{--x:50%;--y:50%;position:relative;padding:1.7rem;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;transition:border-color .25s,transform .25s,opacity .7s}
+.pc::before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--x) var(--y),rgba(155,123,255,.2),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.pc:hover{border-color:var(--sky);transform:translateY(-4px)}.pc:hover::before{opacity:1}
+.pc.wide{grid-column:1/-1}
+.pc>*{position:relative}
+.live{position:absolute!important;top:1.3rem;right:1.3rem;font-size:.78rem;font-weight:700;color:#54d6aa;display:flex;align-items:center;gap:.4rem}
+.live::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#54d6aa;animation:blink 1.6s ease-in-out infinite}
+.ic{font-style:normal;font-size:2rem;display:block}
+.pc h3{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.03em;margin:.7rem 0 .5rem}
+.pc p{color:var(--muted);font-size:.97rem}
+.pc ul{margin:1rem 0 1.2rem;padding-left:1.1rem;color:var(--text);font-size:.95rem}.pc li::marker{color:var(--sun)}
+.pc a{color:var(--sun);font-weight:700;text-decoration:none;display:inline-block;margin-top:.8rem}.pc a:hover{text-decoration:underline}
+.steps,.why{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.why{grid-template-columns:repeat(4,1fr)}
+.steps li,.why>div{padding:1.5rem;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.steps b,.why b{font-family:var(--display);font-size:1.5rem;color:var(--sun)}
+.steps h3,.why h3{margin:.6rem 0 .4rem;font-size:1.05rem}
+.steps p,.why p{color:var(--muted);font-size:.95rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";color:var(--sun);font-size:1.4rem;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--muted);margin-top:.7rem;max-width:62ch}
+.contact h2{max-width:18ch}
+footer{margin-top:4vh}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem;padding:2rem 0}
+.fg h4{font-family:var(--display);font-size:.95rem;margin-bottom:.8rem}
+.fg a{display:block;color:var(--muted);text-decoration:none;margin-bottom:.4rem}.fg a:hover{color:var(--text)}.fg .logo{color:var(--text);margin-bottom:.6rem}
+.fg p{margin-bottom:.4rem}.cp{padding-top:1.5rem;border-top:1px solid var(--line)}
+.js [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.js [data-rv].in{opacity:1;transform:none}
+@media(max-width:820px){.nl{display:none}.nav .btn{margin-left:auto}.cards{height:24rem}.prods,.steps,.split{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}.cards{height:23rem}}
+@media(prefers-reduced-motion:reduce){.fc,.tk div,.live::before{animation:none}}
+
+.logo{display:inline-flex;align-items:center;gap:.6rem}
+.logo img{width:34px;height:34px;border-radius:50%}
+.il{display:block;width:84px;height:84px;border-radius:50%;margin:0 auto 1rem;box-shadow:0 0 40px rgba(155,123,255,.6)}
+.cards{height:26rem}
+.mark{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+.mark img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 90px rgba(155,123,255,.5)}
+.mark::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0,var(--sky),var(--sun),transparent 60%);animation:spin 8s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fc{z-index:2}
+.lks{display:grid;gap:.9rem}
+.lk{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.3rem;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;transition:border-color .25s,transform .25s,opacity .7s}
+.lk:hover{border-color:var(--sky);transform:translateX(6px)}
+.lk i{font-style:normal;font-size:1.6rem}
+.lk b{display:block;font-family:var(--display);font-weight:600;font-size:1rem}
+.lk small{color:var(--sun);font-weight:700;font-size:.95rem;word-break:break-all}
+.lk::after{content:"→";margin-left:auto;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.mark::before{animation:none}}
+
+.vf{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(155,123,255,.55)}
+.vf video{display:block;width:100%;height:100%;object-fit:contain}
+</style>
+</head>
+<body class="loading">
+
+<div id="intro" role="status" aria-label="Loading gyanesh.cv">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="mid">
+    <img class="il" src="logo.jpg" alt="" width="84" height="84">
+    <div id="num">0<small>%</small></div>
+    <div id="stat">starting bot...</div>
+    <div id="bar"><i></i></div>
+  </div>
+  <button id="skip" type="button">Skip intro</button>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top"><img src="logo.jpg" alt="Crix Bots logo" width="34" height="34"><span>CRIX BOTS</span></a>
+  <div class="nl"><a href="#products">Products</a><a href="#clone">Clone bot</a><a href="#why">Why Crix</a><a href="#community">Community</a><a href="#contact">Contact</a></div>
+  <a class="btn main sm" href="https://t.me/CrixBots" target="_blank" rel="noopener">Join Telegram</a>
+</nav>
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Telegram bot studio</p>
+      <h1>Bots that <span class="g">run themselves.</span></h1>
+      <p class="tag">Music bots, store bots, group management and userbots. <span>Built in Python by Gyanesh.</span></p>
+      <div id="role" aria-live="off"></div>
+      <div class="cta">
+        <a class="btn main" href="#products">Explore bots</a>
+        <a class="btn" href="https://t.me/CrixBots" target="_blank" rel="noopener">Join @CrixBots</a>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="mark"><img src="logo.jpg" alt="Crix Bots official logo" width="640" height="640"></div>
+      <div aria-hidden="true" class="fc c1"><i>🎵</i><div><b>Now playing</b><small>Music bot · voice chat live</small></div></div>
+      <div aria-hidden="true" class="fc c2"><i>🛡️</i><div><b>Link removed</b><small>Bio Link Restrictor · group clean</small></div></div>
+      <div aria-hidden="true" class="fc c3"><i>🛒</i><div><b>Order delivered</b><small>Acc Store Bot · automatic</small></div></div>
+      <div aria-hidden="true" class="fc c4"><i>🤖</i><div><b>Clone ready</b><small>Your own music bot is live</small></div></div>
+    </div>
+  </header>
+
+  <div class="tk" aria-hidden="true"><div>
+    <span>Music Bots ✦</span><span>Clone Music Bot ✦</span><span>Acc Store ✦</span><span>Group Management ✦</span><span>Userbot ✦</span><span>Bio Link Restrictor ✦</span>
+    <span>Music Bots ✦</span><span>Clone Music Bot ✦</span><span>Acc Store ✦</span><span>Group Management ✦</span><span>Userbot ✦</span><span>Bio Link Restrictor ✦</span>
+  </div></div>
+
+  <section id="showcase">
+    <p class="eyebrow">Crix in motion</p>
+    <h2>Watch the <span class="g">Crix</span> intro.</h2>
+    <div class="vf" data-rv><video id="cv" src="crix-intro.mp4" poster="crix-poster.jpg" muted loop playsinline preload="metadata" controls aria-label="Crix Bots animated intro video"></video></div>
+  </section>
+
+  <section id="products">
+    <p class="eyebrow">Products</p>
+    <h2>Live bots, <span class="g">shipped</span> and running.</h2>
+    <p class="lead">Everything here is built and run by me. Every bot is also listed on the official channel, @CrixBots.</p>
+    <div class="prods">
+      <article class="pc" data-rv><span class="live">Live</span><i class="ic">🎵</i><h3>Music Bot + Management</h3>
+        <p>Play music in your group voice chats, with management tools to keep your group in order.</p>
+        <ul><li>Music for Telegram groups</li><li>Group management tools</li><li>Built for 24/7 use</li></ul>
+        <a href="https://t.me/Ytxmusic_bot" target="_blank" rel="noopener">Open @Ytxmusic_bot →</a></article>
+      <article class="pc" data-rv><span class="live">Live</span><i class="ic">🧬</i><h3>Clone Music Bot</h3>
+        <p>Make your own music bot from mine. Clone it with your own bot token and run it under your own name.</p>
+        <ul><li>Your own bot, your own username</li><li>Same features as the main bot</li><li>Set up in a few steps</li></ul>
+        <a href="https://t.me/SigmaBeatsBot" target="_blank" rel="noopener">Open @SigmaBeatsBot →</a></article>
+      <article class="pc" data-rv><span class="live">Live</span><i class="ic">🛒</i><h3>Acc Store Bot</h3>
+        <p>A fully automated store bot for selling accounts, so you are not stuck replying to every order by hand.</p>
+        <ul><li>Automated ordering and delivery</li><li>Runs inside Telegram</li><li>Available around the clock</li></ul>
+        <a href="https://t.me/ToxicStoreBot" target="_blank" rel="noopener">Open @ToxicStoreBot →</a></article>
+      <article class="pc" data-rv><span class="live">Live</span><i class="ic">🛡️</i><h3>Bio Link Restrictor</h3>
+        <p>Keeps your group clean by dealing with members who put links in their bio.</p>
+        <ul><li>Built for group admins</li><li>Less spam, less manual cleanup</li><li>Easy to add to your group</li></ul>
+        <a href="https://t.me/biolinkmuterbot" target="_blank" rel="noopener">Open @biolinkmuterbot →</a></article>
+      <article class="pc wide" data-rv><span class="live">Live</span><i class="ic">⚡</i><h3>Userbot</h3>
+        <p>A userbot that works from your own Telegram account, for the things a normal bot cannot do.</p>
+        <a href="https://t.me/CrixHostingbot" target="_blank" rel="noopener">Open @CrixHostingbot →</a></article>
+    </div>
+  </section>
+
+  <section id="clone">
+    <p class="eyebrow">Clone Music Bot</p>
+    <h2>Your own music bot, in <span class="g">three steps.</span></h2>
+    <p class="lead">No coding needed. Clone mine and make it yours.</p>
+    <ol class="steps">
+      <li data-rv><b>1</b><h3>Create a bot</h3><p>Make a new bot on Telegram and get its token.</p></li>
+      <li data-rv><b>2</b><h3>Clone it</h3><p>Give the token to the Clone Music Bot.</p></li>
+      <li data-rv><b>3</b><h3>Start playing</h3><p>Your own music bot is ready to add to your groups.</p></li>
+    </ol>
+    <div class="cta"><a class="btn main" href="https://t.me/SigmaBeatsBot" target="_blank" rel="noopener">Clone now on @SigmaBeatsBot</a></div>
+  </section>
+
+  <section id="why">
+    <p class="eyebrow">Why Crix</p>
+    <h2>One developer. <span class="g">Direct</span> support.</h2>
+    <div class="why">
+      <div data-rv><b>01</b><h3>Written in Python</h3><p>Clean code that I can fix and improve quickly.</p></div>
+      <div data-rv><b>02</b><h3>Own your bot</h3><p>With the Clone bot, you get a music bot under your own name.</p></div>
+      <div data-rv><b>03</b><h3>Talk to the owner</h3><p>Message @eataura directly for help or ideas.</p></div>
+      <div data-rv><b>04</b><h3>Always improving</h3><p>Updates and new bots are announced on @CrixBots.</p></div>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Community</p>
+        <h2>Pick a <span class="g">door.</span></h2>
+        <p class="lead">Updates, support and conversation all happen on Telegram.</p>
+      </div>
+      <div class="lks" aria-label="Official links">
+        <a class="lk" data-rv href="https://t.me/CrixBots" target="_blank" rel="noopener"><i>📢</i><div><b>Official channel</b><small>@CrixBots</small></div></a>
+        <a class="lk" data-rv href="https://t.me/eataura" target="_blank" rel="noopener"><i>👤</i><div><b>Owner</b><small>@eataura</small></div></a>
+        <a class="lk" data-rv href="mailto:gyaneshpatel605@gmail.com"><i>✉️</i><div><b>Official email</b><small>gyaneshpatel605@gmail.com</small></div></a>
+        <a class="lk" data-rv href="https://github.com/Iam-Toxicc" target="_blank" rel="noopener"><i>💻</i><div><b>GitHub</b><small>Iam-Toxicc</small></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, <span class="g">answered.</span></h2>
+    <div class="faq">
+      <details><summary>What bots do you make?</summary><p>Music bots with group management, a Clone Music Bot, an Acc Store bot, a Bio Link Restrictor and a Userbot.</p></details>
+      <details><summary>What is the Clone Music Bot?</summary><p>It lets you make your own music bot from mine. You use your own bot token, so the bot runs under your own name.</p></details>
+      <details><summary>Where do I find the bots?</summary><p>All bots and updates are on the official channel, @CrixBots.</p></details>
+      <details><summary>Can you make a custom bot for me?</summary><p>Yes. Message @eataura on Telegram, tell me what you need, and I will tell you what is possible.</p></details>
+      <details><summary>How do I get support?</summary><p>Message @eataura on Telegram or email gyaneshpatel605@gmail.com.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Have an idea? <span class="g">Let's build it.</span></h2>
+    <p>Tell me what you need on Telegram and I'll reply with what's possible.</p>
+    <div class="cta"><a class="btn main" href="https://t.me/eataura" target="_blank" rel="noopener">Message @eataura</a>
+    <a class="btn" href="mailto:gyaneshpatel605@gmail.com">Email me</a></div>
+  </section>
+
+  <footer>
+    <div class="fg">
+      <div><a class="logo" href="#top"><img src="logo.jpg" alt="Crix Bots logo" width="34" height="34"><span>CRIX BOTS</span></a><p>Premium Telegram bots, built in Python.</p><p><a href="mailto:gyaneshpatel605@gmail.com">gyaneshpatel605@gmail.com</a></p></div>
+      <div><h4>Products</h4><a href="https://t.me/Ytxmusic_bot" target="_blank" rel="noopener">Music Bot</a><a href="https://t.me/SigmaBeatsBot" target="_blank" rel="noopener">Clone Music Bot</a><a href="https://t.me/ToxicStoreBot" target="_blank" rel="noopener">Acc Store Bot</a><a href="https://t.me/biolinkmuterbot" target="_blank" rel="noopener">Bio Link Restrictor</a><a href="https://t.me/CrixHostingbot" target="_blank" rel="noopener">Userbot</a></div>
+      <div><h4>Community</h4><a href="https://t.me/CrixBots" target="_blank" rel="noopener">@CrixBots</a><a href="https://t.me/eataura" target="_blank" rel="noopener">@eataura</a><a href="https://github.com/Iam-Toxicc" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <p class="cp">© <span id="yr">2026</span> Crix. Made in India 🇮🇳 · gyanesh.cv</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var root,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body=document.body;
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* ===== animated background: code glyphs + network that reacts to the cursor ===== */
+  var cv=document.getElementById('fx'),cx=cv.getContext('2d'),W,H,dpr,P=[],G=[];
+  var mouse={x:-999,y:-999};
+  var words=['print()','async def','{ }','</>','import','await','if ok:','bot.run()','0x1F','=>','#!','pip','✈'];
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(70,Math.round(W*H/17000));
+    P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});
+    var g=Math.min(16,Math.round(W/90));
+    G=[];for(var j=0;j<g;j++)G.push({x:Math.random()*W,y:Math.random()*H,s:.25+Math.random()*.5,t:words[j%words.length],f:11+Math.random()*7,a:.07+Math.random()*.1});
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    cx.font='500 12px ui-monospace,Menlo,Consolas,monospace';
+    for(var k=0;k<G.length;k++){var g=G[k];
+      if(!reduce){g.y-=g.s;if(g.y<-30){g.y=H+30;g.x=Math.random()*W}}
+      cx.font='500 '+g.f+'px ui-monospace,Menlo,Consolas,monospace';
+      cx.fillStyle='rgba(255,194,51,'+g.a+')';cx.fillText(g.t,g.x,g.y);
+    }
+    for(var i=0;i<P.length;i++){var p=P[i];
+      if(!reduce){
+        var dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<160&&d>1){p.vx+=dx/d*.012;p.vy+=dy/d*.012}
+        p.vx*=.995;p.vy*=.995;
+        var sp=Math.hypot(p.vx,p.vy);if(sp>.9){p.vx*=.9/sp;p.vy*=.9/sp}
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      }
+      cx.fillStyle='rgba(155,123,255,.7)';cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.283);cx.fill();
+      for(var j=i+1;j<P.length;j++){var q=P[j],ax=p.x-q.x,ay=p.y-q.y,dd=ax*ax+ay*ay;
+        if(dd<14400){cx.strokeStyle='rgba(155,123,255,'+(0.22*(1-dd/14400))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}
+      }
+      var mx=mouse.x-p.x,my=mouse.y-p.y;
+      if(mx*mx+my*my<19600){cx.strokeStyle='rgba(255,194,51,.35)';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  size();draw();
+  addEventListener('resize',function(){size();if(reduce)draw()});
+  if(!reduce){
+    addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+    addEventListener('pointerleave',function(){mouse.x=mouse.y=-999});
+  }
+
+  /* scroll reveal + card spotlight */
+  document.querySelectorAll('.pc').forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)+'px');t.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+  if(!reduce&&'IntersectionObserver' in window){
+    root=document.documentElement;root.classList.add('js');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(function(){el.style.transitionDelay=''},1200)}})},{threshold:.12});
+    document.querySelectorAll('[data-rv]').forEach(function(el,i){el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+  }
+
+  /* play the intro video only while visible (muted autoplay; viewer can unmute) */
+  var cv=document.getElementById('cv');
+  if(cv&&!reduce&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=cv.play();if(p&&p.catch)p.catch(function(){})}else cv.pause()})},{threshold:.5}).observe(cv);
+  }
+
+  /* typing roles */
+  var role=document.getElementById('role'),roles=['Music bots','Clone your own music bot','Group management','Userbots'];
+  if(reduce){role.textContent=roles[0]}
+  else(async function(){var i=0;for(;;){var s=roles[i%roles.length];
+    for(var c=1;c<=s.length;c++){role.textContent=s.slice(0,c);await sleep(55)}
+    await sleep(1400);
+    for(c=s.length;c>=0;c--){role.textContent=s.slice(0,c);await sleep(28)}
+    await sleep(250);i++}})();
+
+  /* intro: counter + curtain */
+  var intro=document.getElementById('intro');
+  if(reduce){body.classList.remove('loading');return}
+  var num=document.getElementById('num'),stat=document.getElementById('stat'),bar=document.querySelector('#bar i');
+  var msgs=[[0,'starting bot...'],[30,'connecting to telegram...'],[60,'loading python...'],[90,'ready.']];
+  var done=false;
+  function finish(){
+    if(done)return;done=true;
+    intro.classList.add('open');body.classList.remove('loading');
+    setTimeout(function(){intro.style.display='none'},1000);
+  }
+  var t0=performance.now(),dur=2400;
+  function tick(now){
+    if(done)return;
+    var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,2.2),v=Math.round(e*100);
+    num.firstChild.nodeValue=v;bar.style.width=v+'%';
+    for(var i=msgs.length-1;i>=0;i--){if(v>=msgs[i][0]){stat.textContent=msgs[i][1];break}}
+    if(p<1)requestAnimationFrame(tick);else setTimeout(finish,350);
+  }
+  requestAnimationFrame(tick);
+  document.getElementById('skip').addEventListener('click',finish);
+  document.addEventListener('keydown',finish,{once:true});
+})();
+</script>
+</body>
+</html>
